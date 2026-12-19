@@ -24,7 +24,7 @@ fi
 echo "Load our module, exit on failure"
 insmod $module.ko $* || exit 1
 echo "Get the major number (allocated with allocate_chrdev_region) from /proc/devices"
-major=$(awk "\$2==\"$module\" {print \$1}" /proc/devices)
+major=$(awk "\$2==\"$device\" {print \$1}" /proc/devices)
 if [ ! -z ${major} ]; then
     echo "Remove any existing /dev node for /dev/${device}"
     rm -f /dev/${device}
@@ -35,5 +35,5 @@ if [ ! -z ${major} ]; then
     echo "Change access mode to ${mode}"
     chmod $mode  /dev/${device}
 else
-    echo "No device found in /proc/devices for driver ${module} (this driver may not allocate a device)"
+    echo "No device found in /proc/devices for driver ${device}.ko (this driver may not allocate a device)"
 fi

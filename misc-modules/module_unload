@@ -1,6 +1,6 @@
 #!/bin/sh
 module=$1
-device=$1
+device=$(basename $1)
 
 if [ $# -ne 1 ]; then
 	echo "Wrong number of arguments"
